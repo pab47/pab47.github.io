@@ -87,6 +87,14 @@ fetch('alumni-undergrads.json')
 			});
 		});
 
+		// Prefill search from URL, e.g. alumni-undergrads.html?q=high%20school
+		const initialQuery = new URLSearchParams(window.location.search).get('q');
+		if (initialQuery) {
+			const bar = document.getElementById('searchBar');
+			bar.value = initialQuery;
+			bar.dispatchEvent(new Event('input'));
+		}
+
 	})
 	.catch(error => {
 		console.error('Failed to load data:', error);

@@ -58,10 +58,48 @@
 		<h3>Technology</h3>
 		<p>Students must have their own laptop and a reliable internet connection.</p>
 
+		<h3>Past High School Research</h3>
+		<p>
+			Examples of research projects completed by high school students in our lab. Reports are linked where available.
+		</p>
+		<ul id="hs-projects"><li>Loading&hellip;</li></ul>
+		<p>
+			<a href="alumni-undergrads.html?q=high%20school">See all high school projects</a>
+		</p>
+
 		<h3>Contact</h3>
 		<p>
 			For more information about the SOAR program, please contact Dr. Pranav Bhounsule, camp director, at <a href="mailto:pranav@uic.edu">pranav@uic.edu</a>.
 		</p>
 	</div>
+	<script>
+		fetch('alumni-undergrads.json')
+			.then(function (r) { return r.json(); })
+			.then(function (projects) {
+				var list = document.getElementById('hs-projects');
+				list.innerHTML = '';
+				projects
+					.filter(function (p) { return /high school/i.test(p.major); })
+					.forEach(function (p) {
+						var li = document.createElement('li');
+						var names = p.people.map(function (x) { return x.name; }).join(', ');
+						li.appendChild(document.createTextNode(p.title + ' (' + names + ', ' + p.years + ')'));
+						p.links.forEach(function (l) {
+							li.appendChild(document.createTextNode(' \u2013 '));
+							var a = document.createElement('a');
+							a.href = l.url;
+							a.target = '_blank';
+							a.textContent = l.label;
+							li.appendChild(a);
+						});
+						list.appendChild(li);
+					});
+				if (!list.children.length) { list.parentNode.removeChild(list); }
+			})
+			.catch(function () {
+				var list = document.getElementById('hs-projects');
+				if (list) { list.parentNode.removeChild(list); }
+			});
+	</script>
 </body>
 </html>
