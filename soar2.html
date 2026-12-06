@@ -19,6 +19,8 @@
 		.photo-strip { margin: 1rem 0 1.5rem; }
 		.photo-strip img { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
 		.track-media img { width: 100%; border-radius: 6px; }
+		.video-embed { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+		.video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 		.video-thumb { position: relative; display: block; }
 		.video-thumb::after { content: "\25B6"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; color: #fff; background: rgba(0,0,0,0.55); border-radius: 50%; width: 4rem; height: 4rem; line-height: 4rem; text-align: center; padding-left: 0.2rem; }
 		.caption { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
@@ -53,7 +55,7 @@
 				<p><strong>Mobile Robotics (Session 1, July 5&ndash;9, 2027).</strong> This track is for students with an aptitude for coding workflows and robotic application development. Students study how a robot moves through a space filled with obstacles. They begin with a simple, intuitive navigation controller, then ask research questions about its behavior, such as how sensing range affects speed and safety. They modify the controller in code, test their changes in simulation, validate the most promising versions on a physical robot, and compare results to identify trade-offs and failure modes. The track draws on computer science, robotics, and systems engineering, with a focus on software, control, and embedded systems.</p>
 			</div>
 			<div class="col-md-5 track-media">
-				<a class="video-thumb" href="https://www.youtube.com/watch?v=ALOM2BzVj_Y" target="_blank" rel="noopener"><img src="media/soar_mobile_robotics_video.jpg" alt="A small mobile robot navigating between cardboard box obstacles (click to watch the video)"></a>
+				<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/ALOM2BzVj_Y" title="A robot navigating an obstacle course" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
 				<div class="caption">Watch: a robot navigating an obstacle course</div>
 			</div>
 		</div>
