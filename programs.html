@@ -18,6 +18,14 @@
 		.compare th, .compare td { vertical-align: top; min-width: 190px; }
 		.compare th.rowhead { min-width: 120px; background: #f8f9fa; white-space: nowrap; }
 		.compare thead th { border-bottom: 2px solid #c8102e; font-size: 1.1rem; }
+		@media (max-width: 991.98px) {
+			.compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; min-width: 0; }
+			.compare thead { display: none; }
+			.compare tr { border-bottom: 1px solid #dee2e6; padding: 0.5rem 0; }
+			.compare th.rowhead { background: #f1f3f5; padding: 0.4rem 0.6rem; border: 0; }
+			.compare td { border: 0; padding: 0.35rem 0.6rem; }
+			.compare td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: #c8102e; text-transform: uppercase; letter-spacing: 0.03em; }
+		}
 		.sched td:first-child { white-space: nowrap; }
 		.photo-strip { margin: 1rem 0 1.5rem; }
 		.photo-strip img { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
@@ -42,25 +50,23 @@
 			Compare the 2027 programs below, then open the page for the one that fits your student.
 		</p>
 
-		<div class="table-responsive">
 		<table class="table table-sm compare">
 			<thead>
 				<tr><th></th><th><a href="impactJr.html">IMPACT Jr.</a></th><th><a href="impact.html">IMPACT</a></th><th><a href="soar2.html">SOAR</a></th></tr>
 			</thead>
 			<tbody>
-				<tr><th class="rowhead" scope="row">Description</th><td>A hands-on introduction to mechanical and industrial engineering.</td><td>An immersive engineering program where teams design, build and present a capstone project.</td><td>A selective research program where students learn how university research works.</td></tr>
-				<tr><th class="rowhead" scope="row">What is taught</th><td>Two topics that change each year. In 2027: rapid prototyping, then hydraulics and a robotic arm. Ends with an Applied AI day.</td><td>Daily skill workshops (construction, CAD, electronics, soldering, presenting), then a team capstone.</td><td>The research process: ask a testable question, design an experiment, collect and analyze data, present. Two different tracks, Mobile Robotics and Biomechatronics.</td></tr>
-				<tr><th class="rowhead" scope="row">Duration</th><td>One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td>One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td>One week per track, Mon&ndash;Fri, 9 am&ndash;4:30 pm</td></tr>
-				<tr><th class="rowhead" scope="row">Cost</th><td>$750, lunch and materials included</td><td>$750, lunch and materials included</td><td>$900, lunch included</td></tr>
-				<tr><th class="rowhead" scope="row">Format</th><td>In person</td><td>In person</td><td>In person</td></tr>
-				<tr><th class="rowhead" scope="row">How you get in</th><td>First come, first served</td><td>First come, first served</td><td>Selective. <a href="http://tiny.cc/uic-soar" target="_blank" rel="noopener">Apply here</a> with a short questionnaire.</td></tr>
-				<tr><th class="rowhead" scope="row">Admissions open</th><td>Mid-January 2027</td><td>Mid-January 2027</td><td>Mid-January 2027 (selected candidates only)</td></tr>
-				<tr><th class="rowhead" scope="row">Age group</th><td>Rising grades 8&ndash;9 in Fall 2027</td><td>Rising grades 10&ndash;12 in Fall 2027</td><td>Rising 11th&ndash;12th graders and incoming college freshmen in Fall 2027</td></tr>
-				<tr><th class="rowhead" scope="row">Dates (2027)</th><td>June 14&ndash;18 or July 26&ndash;30 (identical sessions)</td><td>June 21&ndash;25 or Aug 2&ndash;6 (identical sessions)</td><td><strong>Different sessions:</strong> Mobile Robotics July 5&ndash;9, Biomechatronics July 12&ndash;16</td></tr>
-				<tr><th class="rowhead" scope="row">More details</th><td><a href="impactJr.html">IMPACT Jr. page</a></td><td><a href="impact.html">IMPACT page</a></td><td><a href="soar2.html">SOAR page</a></td></tr>
+				<tr><th class="rowhead" scope="row">Description</th><td data-label="IMPACT Jr.">A hands-on introduction to mechanical and industrial engineering.</td><td data-label="IMPACT">An immersive engineering program where teams design, build and present a capstone project.</td><td data-label="SOAR">A selective research program where students learn how university research works.</td></tr>
+				<tr><th class="rowhead" scope="row">What is taught</th><td data-label="IMPACT Jr.">Two topics that change each year. In 2027: rapid prototyping, then hydraulics and a robotic arm. Ends with an Applied AI day.</td><td data-label="IMPACT">Daily skill workshops (construction, CAD, electronics, soldering, presenting), then a team capstone.</td><td data-label="SOAR">The research process: ask a testable question, design an experiment, collect and analyze data, present. Two different tracks, Mobile Robotics and Biomechatronics.</td></tr>
+				<tr><th class="rowhead" scope="row">Duration</th><td data-label="IMPACT Jr.">One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td data-label="IMPACT">One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td data-label="SOAR">One week per track, Mon&ndash;Fri, 9 am&ndash;4:30 pm</td></tr>
+				<tr><th class="rowhead" scope="row">Cost</th><td data-label="IMPACT Jr.">$750, lunch and materials included</td><td data-label="IMPACT">$750, lunch and materials included</td><td data-label="SOAR">$900, lunch included</td></tr>
+				<tr><th class="rowhead" scope="row">Format</th><td data-label="IMPACT Jr.">In person</td><td data-label="IMPACT">In person</td><td data-label="SOAR">In person</td></tr>
+				<tr><th class="rowhead" scope="row">How you get in</th><td data-label="IMPACT Jr.">First come, first served</td><td data-label="IMPACT">First come, first served</td><td data-label="SOAR">Selective. <a href="http://tiny.cc/uic-soar" target="_blank" rel="noopener">Apply here</a> with a short questionnaire.</td></tr>
+				<tr><th class="rowhead" scope="row">Admissions open</th><td data-label="IMPACT Jr.">Mid-January 2027</td><td data-label="IMPACT">Mid-January 2027</td><td data-label="SOAR">Mid-January 2027 (selected candidates only)</td></tr>
+				<tr><th class="rowhead" scope="row">Age group</th><td data-label="IMPACT Jr.">Rising grades 8&ndash;9 in Fall 2027</td><td data-label="IMPACT">Rising grades 10&ndash;12 in Fall 2027</td><td data-label="SOAR">Rising 11th&ndash;12th graders and incoming college freshmen in Fall 2027</td></tr>
+				<tr><th class="rowhead" scope="row">Dates (2027)</th><td data-label="IMPACT Jr.">June 14&ndash;18 or July 26&ndash;30 (identical sessions)</td><td data-label="IMPACT">June 21&ndash;25 or Aug 2&ndash;6 (identical sessions)</td><td data-label="SOAR"><strong>Different sessions:</strong> Mobile Robotics July 5&ndash;9, Biomechatronics July 12&ndash;16</td></tr>
+				<tr><th class="rowhead" scope="row">More details</th><td data-label="IMPACT Jr."><a href="impactJr.html">IMPACT Jr. page</a></td><td data-label="IMPACT"><a href="impact.html">IMPACT page</a></td><td data-label="SOAR"><a href="soar2.html">SOAR page</a></td></tr>
 			</tbody>
 		</table>
-		</div>
 
 		<h3>Contact</h3>
 		<p>
