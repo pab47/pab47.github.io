@@ -12,67 +12,48 @@
 	<!-- Code for navbar -->
 	<script src="navbar.js" defer></script>
 	<style>
-		body { padding-bottom: 3rem; }
-		.wrap { max-width: 1000px; margin-top: 6.5rem; }
-		h3 { margin-top: 1.75rem; font-size: 1.25rem; }
-		.compare th, .compare td { vertical-align: top; min-width: 190px; }
-		.compare th.rowhead { min-width: 120px; background: #f8f9fa; white-space: nowrap; }
-		.compare thead th { border-bottom: 2px solid #c8102e; font-size: 1.1rem; }
-		@media (max-width: 991.98px) {
-			.compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: 100%; min-width: 0; }
-			.compare thead { display: none; }
-			.compare tr { border-bottom: 1px solid #dee2e6; padding: 0.5rem 0; }
-			.compare th.rowhead { background: #f1f3f5; padding: 0.4rem 0.6rem; border: 0; }
-			.compare td { border: 0; padding: 0.35rem 0.6rem; }
-			.compare td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: #c8102e; text-transform: uppercase; letter-spacing: 0.03em; }
-		}
-		.sched td:first-child { white-space: nowrap; }
-		.photo-strip { margin: 1rem 0 1.5rem; }
-		.photo-strip img { width: 100%; height: 190px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
-		.track-media img { width: 100%; border-radius: 6px; }
-		.video-thumb { position: relative; display: block; }
-		.video-thumb::after { content: "\25B6"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.2rem; color: #fff; background: rgba(0,0,0,0.55); border-radius: 50%; width: 4rem; height: 4rem; line-height: 4rem; text-align: center; padding-left: 0.2rem; }
-		.caption { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
-		blockquote.testimonial { border-left: 4px solid #c8102e; padding: 0.5rem 1rem; margin: 1rem 0; font-size: 1.05rem; background: #f8f9fa; }
-		blockquote.testimonial footer { margin-top: 0.5rem; font-size: 0.9rem; color: #555; }
+		body { padding-bottom: 3rem; font-family: "Roboto", sans-serif; }
+		h1.page-title { text-align: center; margin-top: 6rem; padding: 0 1rem; }
+		.intro { text-align: center; color: #555; padding: 0 1rem; }
+		.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+		.card-grid .card { background-color: rgb(220,220,220); color: black; border: 1px solid #aaa; border-radius: 40px; margin: 20px 22px 24px 12px; padding: 28px 24px; text-align: center; box-shadow: 10px 10px 0 #000; font-size: 15px; }
+		.card-grid .card h2 { font-size: 22px; font-weight: bold; margin-bottom: 4px; }
+		.card-grid .card .age { font-style: italic; margin-bottom: 14px; }
+		.card-grid .card p { margin-bottom: 14px; }
+		.card-grid .card a { color: blue; text-decoration: none; word-break: break-word; }
+		.contact { text-align: center; margin-top: 1.5rem; padding: 0 1rem; }
 	</style>
 </head>
 <body>
 	<!-- navbar created by js -->
 	<nav></nav>
 
-	<div class="container wrap">
-		<h1>Summer Programs at UIC</h1>
-		<p class="lead">Three one-week, in-person programs for students from 8th grade through college freshman year.</p>
-		<hr>
+	<h1 class="page-title">Summer Programs at UIC</h1>
+	<p class="intro">One-week, in-person programs for students from 8th grade through college freshman year.</p>
 
-		<p>
-			Compare the 2027 programs below, then open the page for the one that fits your student.
-		</p>
-
-		<table class="table table-sm compare">
-			<thead>
-				<tr><th></th><th><a href="impactJr.html">IMPACT Jr.</a></th><th><a href="impact.html">IMPACT</a></th><th><a href="soar2.html">SOAR</a></th></tr>
-			</thead>
-			<tbody>
-				<tr><th class="rowhead" scope="row">Description</th><td data-label="IMPACT Jr.">A hands-on introduction to mechanical and industrial engineering.</td><td data-label="IMPACT">An immersive engineering program where teams design, build and present a capstone project.</td><td data-label="SOAR">A selective research program where students learn how university research works.</td></tr>
-				<tr><th class="rowhead" scope="row">What is taught</th><td data-label="IMPACT Jr.">Two topics that change each year. In 2027: rapid prototyping, then hydraulics and a robotic arm. Ends with an Applied AI day.</td><td data-label="IMPACT">Daily skill workshops (construction, CAD, electronics, soldering, presenting), then a team capstone.</td><td data-label="SOAR">The research process: ask a testable question, design an experiment, collect and analyze data, present. Two different tracks, Mobile Robotics and Biomechatronics.</td></tr>
-				<tr><th class="rowhead" scope="row">Duration</th><td data-label="IMPACT Jr.">One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td data-label="IMPACT">One week, Mon&ndash;Fri, about 9 am&ndash;4 pm</td><td data-label="SOAR">One week per track, Mon&ndash;Fri, 9 am&ndash;4:30 pm</td></tr>
-				<tr><th class="rowhead" scope="row">Cost</th><td data-label="IMPACT Jr.">$750, lunch and materials included</td><td data-label="IMPACT">$750, lunch and materials included</td><td data-label="SOAR">$900, lunch included</td></tr>
-				<tr><th class="rowhead" scope="row">Format</th><td data-label="IMPACT Jr.">In person</td><td data-label="IMPACT">In person</td><td data-label="SOAR">In person</td></tr>
-				<tr><th class="rowhead" scope="row">How you get in</th><td data-label="IMPACT Jr.">First come, first served</td><td data-label="IMPACT">First come, first served</td><td data-label="SOAR">Selective. <a href="http://tiny.cc/uic-soar" target="_blank" rel="noopener">Apply here</a> with a short questionnaire.</td></tr>
-				<tr><th class="rowhead" scope="row">Admissions open</th><td data-label="IMPACT Jr.">Mid-January 2027</td><td data-label="IMPACT">Mid-January 2027</td><td data-label="SOAR">Mid-January 2027 (selected candidates only)</td></tr>
-				<tr><th class="rowhead" scope="row">Age group</th><td data-label="IMPACT Jr.">Rising grades 8&ndash;9 in Fall 2027</td><td data-label="IMPACT">Rising grades 10&ndash;12 in Fall 2027</td><td data-label="SOAR">Rising 11th&ndash;12th graders and incoming college freshmen in Fall 2027</td></tr>
-				<tr><th class="rowhead" scope="row">Dates (2027)</th><td data-label="IMPACT Jr.">June 14&ndash;18 or July 26&ndash;30 (identical sessions)</td><td data-label="IMPACT">June 21&ndash;25 or Aug 2&ndash;6 (identical sessions)</td><td data-label="SOAR"><strong>Different sessions:</strong> Mobile Robotics July 5&ndash;9, Biomechatronics July 12&ndash;16</td></tr>
-				<tr><th class="rowhead" scope="row">More details</th><td data-label="IMPACT Jr."><a href="impactJr.html">IMPACT Jr. page</a></td><td data-label="IMPACT"><a href="impact.html">IMPACT page</a></td><td data-label="SOAR"><a href="soar2.html">SOAR page</a></td></tr>
-			</tbody>
-		</table>
-
-		<h3>Contact</h3>
-		<p>
-			For questions, contact Dr. Pranav Bhounsule, program director, at <a href="mailto:pranav@uic.edu">pranav@uic.edu</a>.
-		</p>
+	<div class="card-grid">
+		<div class="card">
+			<h2>IMPACT Jr.</h2>
+			<p class="age">Rising grades 8&ndash;9 in Fall 2027</p>
+			<p>A one-week, hands-on introduction to mechanical and industrial engineering. Students build real projects in UIC&rsquo;s labs, from rapid prototyping to hydraulics, and finish the week with Applied AI.</p>
+			<p><a href="https://pab47.github.io/impactJr.html">https://pab47.github.io/impactJr.html</a></p>
+		</div>
+		<div class="card">
+			<h2>IMPACT</h2>
+			<p class="age">Rising grades 10&ndash;12 in Fall 2027</p>
+			<p>A one-week, immersive engineering program. Students learn the tools engineers use every day, then work in teams to design, build and present a capstone project.</p>
+			<p><a href="https://pab47.github.io/impact.html">https://pab47.github.io/impact.html</a></p>
+		</div>
+		<div class="card">
+			<h2>SOAR</h2>
+			<p class="age">Rising 11th&ndash;12th graders and incoming college freshmen in Fall 2027</p>
+			<p>A selective, one-week research program. Students form a testable question, design an experiment, collect and analyze data, and present their findings. Choose Mobile Robotics or Biomechatronics.</p>
+			<p><a href="https://pab47.github.io/soar2.html">https://pab47.github.io/soar2.html</a></p>
+		</div>
 	</div>
+
+	<p class="contact">Questions? Contact Dr. Pranav Bhounsule, program director, at <a href="mailto:pranav@uic.edu" style="color:blue">pranav@uic.edu</a>.</p>
+
 	<!-- Default Statcounter code for Pranav Bhounsule HomePage
 https://pab47.github.io/ -->
 <script type="text/javascript">
