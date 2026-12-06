@@ -165,6 +165,16 @@ div5a3.setAttribute('class', 'dropdown-item');
 div5a3.setAttribute('href', 'teaching.html#outreach');
 div5a3.textContent = 'Outreach';
 div5dropdown.appendChild(div5a3);
+const div5a4 = document.createElement('a');
+div5a4.setAttribute('class', 'dropdown-item');
+div5a4.setAttribute('href', 'programs.html');
+div5a4.textContent = 'Summer Programs';
+div5dropdown.appendChild(div5a4);
+const div5a5 = document.createElement('a');
+div5a5.setAttribute('class', 'dropdown-item');
+div5a5.setAttribute('href', 'soar.html');
+div5a5.textContent = 'Fall/Spring Programs';
+div5dropdown.appendChild(div5a5);
 
 const li6 = document.createElement('li');
 li6.setAttribute('class', 'nav-item dropdown');
