@@ -173,7 +173,7 @@ div5dropdown.appendChild(div5a4);
 const div5a5 = document.createElement('a');
 div5a5.setAttribute('class', 'dropdown-item');
 div5a5.setAttribute('href', 'soar.html');
-div5a5.textContent = 'Fall/Spring Programs';
+div5a5.textContent = 'Year-Round Programs';
 div5dropdown.appendChild(div5a5);
 
 const li6 = document.createElement('li');
