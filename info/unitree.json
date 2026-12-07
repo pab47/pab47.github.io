@@ -36,6 +36,14 @@
     "notes": "Procedure:\n1. A hotspot is required. Connect your phone to the hotspot via WiFi.\n2. Open the Unitree App and log in.\n3. Navigate to: Device -> Robot Settings -> Choose WiFi \n4. Connect the robot to the hotspot network.\n5. In the app, go to: Device -> Update.\n6. Download the firmware update (robot battery must be at least 55%).\n7. Install the firmware update (robot battery must be at least 30%).\n8. Restart the robot after installation.\n\nCurrent firmware observed:\n- Robot updated successfully to version 1.5.3.\n\nNotes:\n1. For updating to 1.4.9:\n   - Turn on the robot.\n   - Enter debug/development mode using L2+B.\n   - Connect robot to hotspot WiFi.\n   - Start firmware update.\n\n2. Quadraconnect WiFi mode did not work reliably.\n   - Personal hotspot connection worked successfully.\n\nVideo:\nhttps://www.youtube.com/watch?v=WGIZxfJCnvs"
   },
   {
+    "title": "Updating Robot Firmware v2",
+    "notes": "I also got the upgrade done this way:\n1. Open Unitree Explore > Settings > Connection Mode > WiFi mode.\n2. Enter the WiFi name and password.\n3. Proceed to upgrade."
+  },
+  {
+    "title": "Connecting to Unitree Explore in AP (Bluetooth mode)",
+    "notes": "If the connection is failing, ensure that Settings > Apps > Unitree Explore > Location is set to While Using.\nIf it is set to Never, the app does not connect."
+  },
+  {
     "title": "Running Arm Control Interface",
     "notes": "SDK location: high level/g1_arm5_sdk_dds_example_cpp\n\nDescription:\nThis interface enables low-level upper body control using user-defined joint-level control (e.g., inverse kinematics) instead of predefined Unitree routines. It can be combined with loco_client for high-level locomotion and low-level manipulation simultaneously.\n\nReference:\nhttps://support.unitree.com/home/en/G1_developer/arm_control_routine\n\nProcedure:\n1. Turn on the robot.\n2. Enter ready mode: L2+B, then L2+UP.\n3. On Unitree App: Device -> Service Status -> disable g1_arm_example.\n4. Run: g1_arm5_dds_example <network_id> (press Enter twice if needed).\n\nImportant Notes:\n- Do NOT run g1_arm7 version.\n- The wrist may collide with thighs if incorrect version is used.\n- Robot should be in correct ready state before execution.\n\nExpected Output:\nRunning_Arm_Control_Interface.png"
   },
