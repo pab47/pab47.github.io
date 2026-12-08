@@ -1,0 +1,51 @@
+body {
+    font-family: Arial;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.robot {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: #e8eefc;
+    color: #234;
+}
+
+pre {
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+code {
+    background: #f4f4f4;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 0.95em;
+}
+
+pre code {
+    background: none;
+    padding: 0;
+}

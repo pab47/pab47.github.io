@@ -1,0 +1,7 @@
+[
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: Connect to WiFi and get its IP",
+    "notes": "This lets you connect to the Pi remotely with VNC Viewer or ssh. You only do this once per Wi-Fi network.\n\n1. Connect to the Pi using an HDMI-to-micro-HDMI cable, a monitor, a keyboard and a mouse.\n2. On the Pi, use \"Hidden Network\" and manually enter the Wi-Fi name and password. Set Wi-Fi security to WPA & WPA2 Personal.\n3. In a terminal, type `vi hiwonder-toolbox/wifi_conf.py` and add the following lines:\n```\nWIFI_MODE = 2\nWIFI_STA_SSID = 'WIFI_NAME'\nWIFI_STA_PASSWORD = 'WIFI_PASSWORD'\n```\nSave with `:wq` and press RETURN.\n4. Restart the Wi-Fi:\n```\nsudo systemctl restart wifi.service\n```\n5. In a terminal, type `hostname -I`. It prints something like `192.168.1.152`. Remember this number. It can change, so run `hostname -I` again if you can't connect later."
+  }
+]
