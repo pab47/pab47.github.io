@@ -1,13 +1,13 @@
 [
   {
     "robot": "MentorPi",
-    "title": "MentorPi: Connect to WiFi and get its IP",
+    "title": "MentorPi: Connect to WiFi and get its IP using external monitor/keyboard/mouse",
     "notes": "This lets you connect to the Pi remotely with VNC Viewer or ssh. You only do this once per Wi-Fi network.\n\n1. Connect to the Pi using an HDMI-to-micro-HDMI cable, a monitor, a keyboard and a mouse.\n2. On the Pi, use \"Hidden Network\" and manually enter the Wi-Fi name and password. Set Wi-Fi security to WPA & WPA2 Personal.\n3. In a terminal, type `vi hiwonder-toolbox/wifi_conf.py` and add the following lines:\n```\nWIFI_MODE = 2\nWIFI_STA_SSID = 'WIFI_NAME'\nWIFI_STA_PASSWORD = 'WIFI_PASSWORD'\n```\nSave with `:wq` and press RETURN.\n4. Restart the Wi-Fi:\n```\nsudo systemctl restart wifi.service\n```\n5. In a terminal, type `hostname -I`. It prints something like `192.168.1.152`. Remember this number. It can change, so run `hostname -I` again if you can't connect later."
   },
   {
     "robot": "MentorPi",
-    "title": "MentorPi: Get its IP using the WonderPi app",
-    "notes": "Use this if you don't have a monitor handy.\n\n1. Download the WonderPi app.\n2. Turn on the robot and wait until it beeps.\n3. Open the app and search for the Hiwonder device. It will relay its hotspot.\n4. Press and hold the Hiwonder device (e.g., MENTORPI:54000AC6). The Device Information window shows the Device IP (e.g., 192.168.1.171). See the photo below.",
+    "title": "MentorPi: Connect to WiFi using your computer wirelessly and use app to get IP",
+    "notes": "Use this if you don't have a monitor, keyboard and mouse. You only do this once per Wi-Fi network.\n\n1. Turn on the robot.\n2. On your computer, search for a Wi-Fi network whose name starts with HW, e.g., HW-676912DB. This is the hotspot created by the MentorPi.\n3. Join it and use the password `hiwonder`.\n4. In VNC Viewer, on the top bar, enter the IP address `192.168.149.1`.\n5. You will now see the Pi desktop. Set the Pi's Wi-Fi by following the card \"MentorPi: Connect to WiFi and get its IP using external monitor/keyboard/mouse\" above. Start at step 3 (`vi hiwonder-toolbox/wifi_conf.py`) and end at step 4 (restart the Wi-Fi).\n6. Now get the Pi's new IP using the WonderPi app:\n- Download the WonderPi app.\n- Turn on the robot and wait until it beeps.\n- Open the app and search for the Hiwonder device. It will relay its hotspot.\n- Press and hold the Hiwonder device (e.g., MENTORPI:54000AC6). The Device Information window shows the Device IP (e.g., 192.168.1.171). See the photo below.",
     "image": "WonderPi_device_info.png"
   },
   {
@@ -29,7 +29,7 @@
   {
     "robot": "MentorPi",
     "title": "MentorPi: Check that the camera is working",
-    "notes": "1. Open the WonderPi app.\n2. Search for the device MENTORPI and connect to it (see the card \"Get its IP using the WonderPi app\" above, which has a screenshot).\n3. Tap Remote Control. The next screen shows the controls and a camera image, as in the photo below.\n\nIf there is no video:\na) Use the setup tool (see the card \"Set the camera, lidar and machine type\" above) to select the correct camera, then restart the Pi.\nb) Reseat the camera cables, then restart the Pi.",
+    "notes": "1. Open the WonderPi app.\n2. Search for the device MENTORPI and connect to it (see the card \"MentorPi: Connect to WiFi using your computer wirelessly and use app to get IP\" above, which has a screenshot).\n3. Tap Remote Control. The next screen shows the controls and a camera image, as in the photo below.\n\nIf there is no video:\na) Use the setup tool (see the card \"Set the camera, lidar and machine type\" above) to select the correct camera, then restart the Pi.\nb) Reseat the camera cables, then restart the Pi.",
     "image": "MentorPi_check_camera.png"
   },
   {
