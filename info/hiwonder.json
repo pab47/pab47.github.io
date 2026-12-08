@@ -9,5 +9,11 @@
     "title": "MentorPi: Get its IP using the WonderPi app",
     "notes": "Use this if you don't have a monitor handy.\n\n1. Download the WonderPi app.\n2. Turn on the robot and wait until it beeps.\n3. Open the app and search for the Hiwonder device. It will relay its hotspot.\n4. Press and hold the Hiwonder device (e.g., MENTORPI:54000AC6). The Device Information window shows the Device IP (e.g., 192.168.1.171). See the photo below.",
     "image": "WonderPi_device_info.png"
+  },
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: Set the camera, lidar and machine type",
+    "notes": "Do this so the robot software matches the hardware you have.\n\n1. On the Pi desktop, click Tools > Execute. This brings up the \"setup tool\" window shown below.\n2. Choose the appropriate option for each item:\n- Depth Camera: `ascamera` (3D camera) or `usb_cam` (monocular camera)\n- Lidar: `ld19`, `ms200` or `sclidar`\n- Machine: mecanum or ackerman\n3. Click Save, then Apply, then Quit.\n4. Restart the Pi.\n\nThe window also shows the OS, kernel, disk and memory, and the WLAN IP address (the same one you get from `hostname -I`).",
+    "image": "MentorPi_setup_tool.png"
   }
 ]
