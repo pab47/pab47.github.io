@@ -86,12 +86,16 @@ function displayData(data) {
         const title = escapeHtml(item.title || "");
         const robot = item.robot ? `<span class="robot">${escapeHtml(item.robot)}</span>` : "";
         const notes = formatNotes(item.notes || "");
+        const image = item.image
+            ? `<a href="${escapeHtml(item.image)}" target="_blank"><img src="${escapeHtml(item.image)}" alt="${title}"></a>`
+            : "";
 
         container.innerHTML += `
             <div class="card">
                 ${robot}
                 <h3>${title}</h3>
                 ${notes}
+                ${image}
             </div>
         `;
     });

@@ -49,3 +49,10 @@ pre code {
     background: none;
     padding: 0;
 }
+
+.card img {
+    max-width: 100%;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
