@@ -15,5 +15,10 @@
     "title": "MentorPi: Set the camera, lidar and machine type",
     "notes": "Do this so the robot software matches the hardware you have.\n\n1. On the Pi desktop, click Tools > Execute. This brings up the \"setup tool\" window shown below.\n2. Choose the appropriate option for each item:\n- Depth Camera: `ascamera` (3D camera) or `usb_cam` (monocular camera)\n- Lidar: `ld19`, `ms200` or `sclidar`\n- Machine: mecanum or ackerman\n3. Click Save, then Apply, then Quit.\n4. Restart the Pi.\n\nThe window also shows the OS, kernel, disk and memory, and the WLAN IP address (the same one you get from `hostname -I`).",
     "image": "MentorPi_setup_tool.png"
+  },
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: View the Pi desktop from your computer (VNC)",
+    "notes": "Your computer and the Pi must be on the same Wi-Fi network. See the first card above (Connect to WiFi and get its IP) for how to do that.\n\n1. Download and install VNC Viewer.\n2. In VNC Viewer, create a new connection: enter the IP found in the earlier step as the VNC Server, and give it a memorable name, for example `MentorPi_M1`.\n3. Double-click the new connection.\n4. When it asks, enter username `pi` and password `raspberrypi` (some Pis use `raspberry`).\n5. If the robot is on, you will see the Pi desktop."
   }
 ]
