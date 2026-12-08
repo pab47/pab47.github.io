@@ -1,6 +1,11 @@
 [
   {
     "robot": "MentorPi",
+    "title": "MentorPi: Flash the image onto a micro SD card",
+    "notes": "Do this if you need to put a fresh system image on the MentorPi's micro SD card.\n\n1. You need a micro SD card, ideally a 64GB SanDisk Ultra.\n2. Download the four MentorPI_MA... files from this Google Drive folder: https://drive.google.com/drive/folders/1oViVGncsdQokRNYw8jYyVKCMl9yBwTjL\nPut all of them in the same folder and open the part01.exe file. It will uncompress and combine with the .rar files to create one big image file.\n3. Flash the image onto the SD card using balenaEtcher (all operating systems) or Win32DiskImager (Windows only). Both are in the same Google Drive folder.\n4. Put the card inside the MentorPi and follow the instructions in the next cards to set up the Wi-Fi, etc."
+  },
+  {
+    "robot": "MentorPi",
     "title": "MentorPi: Connect to WiFi and get its IP using external monitor/keyboard/mouse",
     "notes": "This lets you connect to the Pi remotely with VNC Viewer or ssh. You only do this once per Wi-Fi network.\n\n1. Connect to the Pi using an HDMI-to-micro-HDMI cable, a monitor, a keyboard and a mouse.\n2. On the Pi, use \"Hidden Network\" and manually enter the Wi-Fi name and password. Set Wi-Fi security to WPA & WPA2 Personal.\n3. In a terminal, type `vi hiwonder-toolbox/wifi_conf.py` and add the following lines:\n```\nWIFI_MODE = 2\nWIFI_STA_SSID = 'WIFI_NAME'\nWIFI_STA_PASSWORD = 'WIFI_PASSWORD'\n```\nSave with `:wq` and press RETURN.\n4. Restart the Wi-Fi:\n```\nsudo systemctl restart wifi.service\n```\n5. In a terminal, type `hostname -I`. It prints something like `192.168.1.152`. Remember this number. It can change, so run `hostname -I` again if you can't connect later."
   },
@@ -28,6 +33,11 @@
   },
   {
     "robot": "MentorPi",
+    "title": "MentorPi: Run the code on the robot",
+    "notes": "This assumes that you have copied the template_mentorpi folder to the Pi (see the FileZilla card above).\n\nOn the Pi desktop (through VNC Viewer), open a terminal and type:\n```\ndocker exec -it -u ubuntu MentorPi bash\nsource /opt/ros/*/setup.bash\ncd /home/ubuntu/shared/template_mentorpi\npython3 template_mecanum.py\n```\nSometimes the container is in the root account, so if the first command doesn't work, try this instead:\n```\ndocker exec -it MentorPi bash\n```\nEvery new terminal needs `docker exec -it MentorPi bash` and `source /opt/ros/*/setup.bash` again.\n\nIf everything worked, a plot window opens showing the LiDAR scan and the camera view, and the car moves. Put the robot on the floor with clear space around it before running, or lift the wheels off the table."
+  },
+  {
+    "robot": "MentorPi",
     "title": "MentorPi: Check that the camera is working",
     "notes": "1. Open the WonderPi app.\n2. Search for the device MENTORPI and connect to it (see the card \"MentorPi: Connect to WiFi using your computer wirelessly and use app to get IP\" above, which has a screenshot).\n3. Tap Remote Control. The next screen shows the controls and a camera image, as in the photo below.\n\nIf there is no video:\na) Use the setup tool (see the card \"Set the camera, lidar and machine type\" above) to select the correct camera, then restart the Pi.\nb) Reseat the camera cables, then restart the Pi.",
     "image": "MentorPi_check_camera.png"
@@ -37,10 +47,5 @@
     "title": "MentorPi: Check that the LiDAR is working",
     "notes": "1) Find which LiDAR you have\n```\ndocker exec -it -u ubuntu MentorPi bash\nsource /opt/ros/*/setup.bash\ngrep -n \"LIDAR_TYPE\" /home/ubuntu/ros2_ws/.typerc\n```\nUse the value on the line that starts with `export LIDAR_TYPE=` (ignore lines starting with `#`). It will be `MS200` (Oradar, labeled MS200) or `sclidar` (the newer unit with no label).\n\n2) Launch the Hiwonder LiDAR viewer\nRun this from a terminal on the Pi's VNC desktop. Stay in the same container shell as step 1, and replace `<value>` with what you found:\n```\n~/.stop_ros.sh\nsource /opt/ros/*/setup.bash\nsource /home/ubuntu/ros2_ws/install/setup.bash\nsource /home/ubuntu/third_party_ros2/third_party_ws/install/setup.bash\nexport need_compile=False\nexport MACHINE_TYPE=MentorPi_Mecanum\nexport LIDAR_TYPE=<value>\nros2 launch peripherals lidar_view.launch.py\n```\nRViz opens with the LiDAR scan. If it's empty, set Fixed Frame to `laser_frame` and add a LaserScan display on `/scan_raw`. The screenshot below shows dots around the car, which means the lidar is detecting those edges as points.\n\n3) When you're done, restore the robot\nPress Ctrl+C in the launch terminal. Then, on the Pi host (outside the container), run:\n```\nsudo systemctl restart start_node.service\n```\nIf you skip this, your script will fail with \"No subscriber detected on /controller/cmd_vel\", because `~/.stop_ros.sh` stopped the normal nodes.",
     "image": "MentorPi_check_lidar.png"
-  },
-  {
-    "robot": "MentorPi",
-    "title": "MentorPi: Run the code on the robot",
-    "notes": "This assumes that you have copied the template_mentorpi folder to the Pi (see the FileZilla card above).\n\nOn the Pi desktop (through VNC Viewer), open a terminal and type:\n```\ndocker exec -it -u ubuntu MentorPi bash\nsource /opt/ros/*/setup.bash\ncd /home/ubuntu/shared/template_mentorpi\npython3 template_mecanum.py\n```\nSometimes the container is in the root account, so if the first command doesn't work, try this instead:\n```\ndocker exec -it MentorPi bash\n```\nEvery new terminal needs `docker exec -it MentorPi bash` and `source /opt/ros/*/setup.bash` again.\n\nIf everything worked, a plot window opens showing the LiDAR scan and the camera view, and the car moves. Put the robot on the floor with clear space around it before running, or lift the wheels off the table."
   }
 ]
