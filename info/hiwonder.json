@@ -31,5 +31,11 @@
     "title": "MentorPi: Check that the camera is working",
     "notes": "1. Open the WonderPi app.\n2. Search for the device MENTORPI and connect to it (see the card \"Get its IP using the WonderPi app\" above, which has a screenshot).\n3. Tap Remote Control. The next screen shows the controls and a camera image, as in the photo below.\n\nIf there is no video:\na) Use the setup tool (see the card \"Set the camera, lidar and machine type\" above) to select the correct camera, then restart the Pi.\nb) Reseat the camera cables, then restart the Pi.",
     "image": "MentorPi_check_camera.png"
+  },
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: Check that the LiDAR is working",
+    "notes": "1) Find which LiDAR you have\n```\ndocker exec -it -u ubuntu MentorPi bash\nsource /opt/ros/*/setup.bash\ngrep -n \"LIDAR_TYPE\" /home/ubuntu/ros2_ws/.typerc\n```\nUse the value on the line that starts with `export LIDAR_TYPE=` (ignore lines starting with `#`). It will be `MS200` (Oradar, labeled MS200) or `sclidar` (the newer unit with no label).\n\n2) Launch the Hiwonder LiDAR viewer\nRun this from a terminal on the Pi's VNC desktop. Stay in the same container shell as step 1, and replace `<value>` with what you found:\n```\n~/.stop_ros.sh\nsource /opt/ros/*/setup.bash\nsource /home/ubuntu/ros2_ws/install/setup.bash\nsource /home/ubuntu/third_party_ros2/third_party_ws/install/setup.bash\nexport need_compile=False\nexport MACHINE_TYPE=MentorPi_Mecanum\nexport LIDAR_TYPE=<value>\nros2 launch peripherals lidar_view.launch.py\n```\nRViz opens with the LiDAR scan. If it's empty, set Fixed Frame to `laser_frame` and add a LaserScan display on `/scan_raw`. The screenshot below shows dots around the car, which means the lidar is detecting those edges as points.\n\n3) When you're done, restore the robot\nPress Ctrl+C in the launch terminal. Then, on the Pi host (outside the container), run:\n```\nsudo systemctl restart start_node.service\n```\nIf you skip this, your script will fail with \"No subscriber detected on /controller/cmd_vel\", because `~/.stop_ros.sh` stopped the normal nodes.",
+    "image": "MentorPi_check_lidar.png"
   }
 ]
