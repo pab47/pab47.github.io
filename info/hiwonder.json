@@ -20,5 +20,10 @@
     "robot": "MentorPi",
     "title": "MentorPi: View the Pi desktop from your computer (VNC)",
     "notes": "Your computer and the Pi must be on the same Wi-Fi network. See the first card above (Connect to WiFi and get its IP) for how to do that.\n\n1. Download and install VNC Viewer.\n2. In VNC Viewer, create a new connection: enter the IP found in the earlier step as the VNC Server, and give it a memorable name, for example `MentorPi_M1`.\n3. Double-click the new connection.\n4. When it asks, enter username `pi` and password `raspberrypi` (some Pis use `raspberry`).\n5. If the robot is on, you will see the Pi desktop."
+  },
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: Use FileZilla to copy code from your computer to the Pi",
+    "notes": "This guide assumes you develop code on your computer and run it on the Pi. The starter folder is template_mentorpi.zip. Unzip it and copy it to the Pi like this:\n\n1. Download and install FileZilla.\n2. In FileZilla, choose File > Site Manager > New Site and enter:\n- Protocol: SFTP\n- Host: the Pi's IP\n- Port: `22`\n- User: `pi`, password: `raspberrypi` (or `raspberry`)\n3. Connect, then drag the `template_mentorpi` folder into `/home/pi/docker/tmp/` on the Pi. Always use this path.\n\nInside the Docker container this folder appears as `/home/ubuntu/shared/`. You will use that path next."
   }
 ]

@@ -64,8 +64,8 @@ function formatNotes(text) {
             `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`
         );
 
-        // local files (images / pdfs)
-        part = part.replace(/(^|\s)([a-zA-Z0-9_\-\/]+\.(png|jpg|jpeg|pdf))/g,
+        // local files (images / pdfs / zips)
+        part = part.replace(/(^|\s)([a-zA-Z0-9_\-\/]+\.(png|jpg|jpeg|pdf|zip))/g,
             (m, pre, file) => `${pre}<a href="${file}" target="_blank">${file}</a>`
         );
 
