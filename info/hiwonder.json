@@ -25,5 +25,11 @@
     "robot": "MentorPi",
     "title": "MentorPi: Use FileZilla to copy code from your computer to the Pi",
     "notes": "This guide assumes you develop code on your computer and run it on the Pi. The starter folder is template_mentorpi.zip. Unzip it and copy it to the Pi like this:\n\n1. Download and install FileZilla.\n2. In FileZilla, choose File > Site Manager > New Site and enter:\n- Protocol: SFTP\n- Host: the Pi's IP\n- Port: `22`\n- User: `pi`, password: `raspberrypi` (or `raspberry`)\n3. Connect, then drag the `template_mentorpi` folder into `/home/pi/docker/tmp/` on the Pi. Always use this path.\n\nInside the Docker container this folder appears as `/home/ubuntu/shared/`. You will use that path next."
+  },
+  {
+    "robot": "MentorPi",
+    "title": "MentorPi: Check that the camera is working",
+    "notes": "1. Open the WonderPi app.\n2. Search for the device MENTORPI and connect to it (see the card \"Get its IP using the WonderPi app\" above, which has a screenshot).\n3. Tap Remote Control. The next screen shows the controls and a camera image, as in the photo below.\n\nIf there is no video:\na) Use the setup tool (see the card \"Set the camera, lidar and machine type\" above) to select the correct camera, then restart the Pi.\nb) Reseat the camera cables, then restart the Pi.",
+    "image": "MentorPi_check_camera.png"
   }
 ]
