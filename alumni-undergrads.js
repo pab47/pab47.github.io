@@ -48,7 +48,7 @@ fetch('alumni-undergrads.json')
 				wrapper.style.marginLeft = '5px';
 
 				const img = document.createElement('img');
-				img.src = person.img;
+				if (person.img) img.src = person.img;
 				img.alt = `${person.name}`;
 				img.style.maxWidth = '100%';
 				img.style.borderRadius = '8px';
@@ -60,7 +60,7 @@ fetch('alumni-undergrads.json')
 				name.style.marginTop = '6px';
 				name.style.textAlign = 'center';
 
-				wrapper.appendChild(img);
+				if (person.img) wrapper.appendChild(img);
 				wrapper.appendChild(name);
 				container.appendChild(wrapper);
 			});

@@ -217,6 +217,17 @@
 		]
 	},
 	{
+		"title": "Independent Project: Tuning Squatting Controllers for a Hip Exoskeleton Using EMG-Based Bayesian Optimization",
+		"years": "Jan 2025 - Apr 2025",
+		"major": "High School Research",
+		"links": [
+			{ "label": "Paper", "url": "papers/2025Echeveste_squatting.pdf"}
+		],
+		"people": [
+			{ "name": "Akshay Subramanian", "img": ""}
+		]
+	},
+	{
 		"title": "Undergraduate Research: Data Driven Ergonomic Design of a Passive Spinal",
 		"years": "Aug 2024 - Dec 2024",
 		"major": "ME Senior",
