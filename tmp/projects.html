@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ongoing Projects in the RAM Lab</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+	<style>
+		body { padding: 2rem 0 3rem; }
+		.wrap { max-width: 960px; }
+		.project { border-top: 1px solid #ddd; padding-top: 1.25rem; margin-top: 1.5rem; }
+		.project h2 { font-size: 1.5rem; }
+		.pmedia img { width: 100%; border-radius: 6px; }
+		.pmedia img.tall { width: 60%; display: block; margin: 0 auto; }
+		.vlink { text-align: center; margin: 0.4rem 0 0; font-size: 0.95rem; }
+		.video-wide { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+		.video-vert { position: relative; width: 60%; margin: 0 auto; padding-bottom: 106.7%; height: 0; }
+		.video-wide iframe, .video-vert iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 6px; }
+		.kw { font-weight: normal; font-size: 0.85rem; }
+		.more { font-size: 0.95rem; }
+		.pmedia { margin-bottom: 1rem; }
+	</style>
+</head>
+<body>
+	<div class="container wrap">
+		<p><a href="https://pab47.github.io/index.html">&larr; Robotics and Motion (RAM) Lab</a> &nbsp;|&nbsp; <a href="https://pab47.github.io/soar.html">SOAR: research program details and fees</a></p>
+		<h1>Ongoing Projects in the RAM Lab</h1>
+		<p class="lead">Projects that students can join, each worked on with a graduate student or the faculty director.</p>
+		<p>Each project lists the problem, why it matters, the tools used, and keywords. The stage tells you how far along the project is, and the difficulty tells you how much background it needs.</p>
+		
+		<div class="project">
+			<h2>1. Autonomous Driving</h2>
+			<p><span class="badge badge-danger">Early stage</span> <span class="badge badge-dark">Difficulty: Intermediate</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> Drive a small car through a street environment using a camera and a lidar. The car must recognize what is around it, decide what to do, and move safely. YOLO is used to recognize objects, lidar is used to detect objects and measure distances, and code logic turns this information into motion.</p>
+					<p><strong>Why it matters.</strong> Self-driving cars must perceive the road, follow traffic rules, and avoid collisions. A small-scale version lets a student build the full chain from sensing to decision-making to motion in one project. Applications include street driving and delivery vehicles.</p>
+					<p><strong>Tools.</strong> YOLO, camera, lidar, Python, simulator</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">autonomous driving</span> <span class="badge badge-light border kw">computer vision</span> <span class="badge badge-light border kw">LLM</span> <span class="badge badge-light border kw">YOLO</span> <span class="badge badge-light border kw">lidar</span> <span class="badge badge-light border kw">sensor fusion</span></p>
+					
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><img src="autonomous_driving.jpg" alt="Simulated small car on a street map with crosswalks, buildings and a traffic light"></div>
+			</div>
+		</div>
+
+		<div class="project">
+			<h2>2. Interpretable Motion Planning for Mobile Robots</h2>
+			<p><span class="badge badge-danger">Advanced stage</span> <span class="badge badge-dark">Difficulty: Intermediate</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> A local planner called the dynamic window approach (DWA) steers a robot using fixed weights, and a single setting does not work well in both open areas and narrow passages. We let a learned policy choose between a few DWA weight settings, then convert it into a small decision tree so that every choice the robot makes can be read as simple rules.</p>
+					<p><strong>Why it matters.</strong> Robots in factories and warehouses must navigate cluttered spaces, and engineers need to understand why a robot chose an action. Interpretable controllers are easier to trust, debug, and certify. A paper could be sent out in 2 to 3 months.</p>
+					<p><strong>Tools.</strong> Python, DWA planner, reinforcement learning (PPO), decision trees, BARN obstacle benchmark, MuJoCo</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">motion planning</span> <span class="badge badge-light border kw">mobile robots</span> <span class="badge badge-light border kw">interpretable control</span> <span class="badge badge-light border kw">reinforcement learning</span> <span class="badge badge-light border kw">factory automation</span></p>
+					<p class="more">More information: <a href="https://pab47.github.io/reports/Daniel_Torres_PhD_Thesis.pdf" target="_blank" rel="noopener">Chapter 5 of this thesis</a> (Interpretable Adaptive Dynamic Window Approach for Legged Robot Navigation). In the thesis, adaptive weight selection raised the navigation success rate from 40% to 68% in held-out test environments.</p>
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><img src="motion_planning.jpg" alt="Simulated mobile robot navigating a field of cylindrical obstacles toward a goal"></div>
+			</div>
+		</div>
+
+		<div class="project">
+			<h2>3. Investigating Fishtailing Crashes</h2>
+			<p><span class="badge badge-danger">Early stage</span> <span class="badge badge-dark">Difficulty: Easy</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> When a car at high speed is disturbed, its heading can start to oscillate (fishtail) until the driver loses control. The student builds a car simulator and then tests it by coming up with hypotheses and checking them against the simulator, in a hypothesis-driven way. The simulator in the video is an example.</p>
+					<p><strong>Why it matters.</strong> Loss-of-control crashes at high speed are dangerous, and explaining why they happen helps with teaching, driver training, and vehicle control design.</p>
+					<p><strong>Tools.</strong> Python, vehicle models (kinematic bicycle model), simulation, steering controllers</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">vehicle dynamics</span> <span class="badge badge-light border kw">feedback control</span> <span class="badge badge-light border kw">time delay</span> <span class="badge badge-light border kw">simulation</span> <span class="badge badge-light border kw">hypothesis testing</span></p>
+					<p class="more">More information: <a href="fishtailing.pdf" target="_blank" rel="noopener">our paper on this problem (PDF)</a>.</p>
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><a href="https://youtube.com/shorts/9a2Jvi0V734" target="_blank" rel="noopener"><img class="tall" src="car_simulator.jpg" alt="Hand on a joystick controlling a simulated car on a highway shown on a monitor (click to watch the video)"></a><p class="vlink"><a href="https://youtube.com/shorts/9a2Jvi0V734" target="_blank" rel="noopener">Watch the video</a></p></div>
+			</div>
+		</div>
+
+		<div class="project">
+			<h2>4. Humanoid Teleoperation</h2>
+			<p><span class="badge badge-danger">Advanced stage</span> <span class="badge badge-dark">Difficulty: Intermediate</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> Control a humanoid robot with hand motion. An ESP32 microcontroller and an MPU6050 motion sensor are mounted on the hands, and the robot copies the movement of the hands.</p>
+					<p><strong>Why it matters.</strong> Teleoperation lets a person control a robot from a distance, for example in places that are dangerous or hard to reach, and it is a simple way to give robots human-like motions. A publication should be sent out in about 5 to 6 months.</p>
+					<p><strong>Tools.</strong> ESP32, MPU6050 motion sensor, wireless communication, Python/C++, humanoid robot</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">teleoperation</span> <span class="badge badge-light border kw">humanoid robots</span> <span class="badge badge-light border kw">wearable sensors</span> <span class="badge badge-light border kw">ESP32</span> <span class="badge badge-light border kw">IMU</span></p>
+					
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><a href="https://www.youtube.com/watch?v=AwiSwnXaSrY" target="_blank" rel="noopener"><img class="" src="teleoperation.jpg" alt="Person with arm sensors on the left and a simulated humanoid robot copying the arms on the right (click to watch the video)"></a><p class="vlink"><a href="https://www.youtube.com/watch?v=AwiSwnXaSrY" target="_blank" rel="noopener">Watch the video</a></p></div>
+			</div>
+		</div>
+
+		<div class="project">
+			<h2>5. Cooperative Planning for Two Robots</h2>
+			<p><span class="badge badge-danger">Early stage</span> <span class="badge badge-dark">Difficulty: Advanced</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> Two robots carry one load together, and they must move without colliding with obstacles or each other. The goal is to model the vehicles and create navigation plans that avoid collisions. First we assume the robots communicate fully. Later we remove communication, so each robot must sense what the other is doing through the rod that connects them.</p>
+					<p><strong>Why it matters.</strong> Carrying long or heavy loads in factories is often done by two robots working together. Making this work without relying on communication makes the system more robust.</p>
+					<p><strong>Tools.</strong> Vehicle modeling, motion planning, Python simulation</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">cooperative robots</span> <span class="badge badge-light border kw">motion planning</span> <span class="badge badge-light border kw">multi-robot systems</span> <span class="badge badge-light border kw">load carrying</span> <span class="badge badge-light border kw">factory automation</span></p>
+					
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><img src="cooperative_planning.jpg" alt="Two simulated robots connected by a rod moving between traffic cones"></div>
+			</div>
+		</div>
+
+		<hr>
+		<p>Questions? Contact Dr. Pranav Bhounsule at <a href="mailto:pranav@uic.edu">pranav@uic.edu</a>.</p>
+	</div>
+</body>
+</html>
