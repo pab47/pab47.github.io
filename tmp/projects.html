@@ -103,6 +103,21 @@
 			</div>
 		</div>
 
+		<div class="project">
+			<h2>6. Drone and Ground Robot Routing for Bridge Inspection</h2>
+			<p><span class="badge badge-danger">Advanced stage</span> <span class="badge badge-dark">Difficulty: Intermediate</span> </p>
+			<div class="row">
+				<div class="col-md-7 order-2 order-md-1">
+					<p><strong>Problem.</strong> A drone (UAV) inspects a bridge for damage such as cracks, but its battery is too small to cover the whole bridge in one flight. A ground robot (UGV) drives along the road and acts as a moving recharging station. The goal is to plan both routes together, so that the drone visits every inspection point, avoids hitting the bridge, and always meets the ground robot before its battery runs out. We first build a map of collision-free paths around the bridge, then compute the travel distances between points, and finally use a learned policy to choose the routes.</p>
+					<p><strong>Why it matters.</strong> Bridges need regular inspection to stay safe, but scaffolding and manual access are slow, costly, and often require closing traffic. A drone supported by a ground robot can reach difficult places and cover long bridges. The method has been tested in simulation on a 1,460 m suspension bridge model with about 2,200 inspection and recharging points. The next steps are to use several drones and ground robots, and to test on real robots.</p>
+					<p><strong>Tools.</strong> Python, probabilistic roadmap (PRM), A* search, reinforcement learning with a transformer (attention) model, OMPL, NetworkX, Blender</p>
+					<p><strong>Keywords.</strong> <span class="badge badge-light border kw">bridge inspection</span> <span class="badge badge-light border kw">drones (UAV)</span> <span class="badge badge-light border kw">ground robots (UGV)</span> <span class="badge badge-light border kw">vehicle routing</span> <span class="badge badge-light border kw">task and motion planning</span> <span class="badge badge-light border kw">reinforcement learning</span></p>
+					
+				</div>
+				<div class="col-md-5 order-1 order-md-2 pmedia"><img src="routing.png" alt="Overview figure: drones monitor cracks on an arch bridge and land on a ground robot to recharge, with the planning framework shown below"></div>
+			</div>
+		</div>
+
 		<hr>
 		<p>Questions? Contact Dr. Pranav Bhounsule at <a href="mailto:pranav@uic.edu">pranav@uic.edu</a>.</p>
 	</div>
